@@ -6,56 +6,132 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 export namespace Components {
-    interface MyComponent {
-        /**
-          * The first name
-         */
-        "first": string;
-        /**
-          * The last name
-         */
-        "last": string;
-        /**
-          * The middle name
-         */
-        "middle": string;
+    interface CustomOclock {
+    }
+    interface MiReloj {
+    }
+    interface MyName {
+    }
+    interface UcSpinner {
+    }
+    interface UcStockFinder {
+    }
+    interface UcStockPrice {
+        "stockSymbol": string;
     }
 }
+export interface UcStockFinderCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLUcStockFinderElement;
+}
 declare global {
-    interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
+    interface HTMLCustomOclockElement extends Components.CustomOclock, HTMLStencilElement {
     }
-    var HTMLMyComponentElement: {
-        prototype: HTMLMyComponentElement;
-        new (): HTMLMyComponentElement;
+    var HTMLCustomOclockElement: {
+        prototype: HTMLCustomOclockElement;
+        new (): HTMLCustomOclockElement;
+    };
+    interface HTMLMiRelojElement extends Components.MiReloj, HTMLStencilElement {
+    }
+    var HTMLMiRelojElement: {
+        prototype: HTMLMiRelojElement;
+        new (): HTMLMiRelojElement;
+    };
+    interface HTMLMyNameElement extends Components.MyName, HTMLStencilElement {
+    }
+    var HTMLMyNameElement: {
+        prototype: HTMLMyNameElement;
+        new (): HTMLMyNameElement;
+    };
+    interface HTMLUcSpinnerElement extends Components.UcSpinner, HTMLStencilElement {
+    }
+    var HTMLUcSpinnerElement: {
+        prototype: HTMLUcSpinnerElement;
+        new (): HTMLUcSpinnerElement;
+    };
+    interface HTMLUcStockFinderElementEventMap {
+        "ucSymbolSelected": string;
+    }
+    interface HTMLUcStockFinderElement extends Components.UcStockFinder, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLUcStockFinderElementEventMap>(type: K, listener: (this: HTMLUcStockFinderElement, ev: UcStockFinderCustomEvent<HTMLUcStockFinderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLUcStockFinderElementEventMap>(type: K, listener: (this: HTMLUcStockFinderElement, ev: UcStockFinderCustomEvent<HTMLUcStockFinderElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLUcStockFinderElement: {
+        prototype: HTMLUcStockFinderElement;
+        new (): HTMLUcStockFinderElement;
+    };
+    interface HTMLUcStockPriceElement extends Components.UcStockPrice, HTMLStencilElement {
+    }
+    var HTMLUcStockPriceElement: {
+        prototype: HTMLUcStockPriceElement;
+        new (): HTMLUcStockPriceElement;
     };
     interface HTMLElementTagNameMap {
-        "my-component": HTMLMyComponentElement;
+        "custom-oclock": HTMLCustomOclockElement;
+        "mi-reloj": HTMLMiRelojElement;
+        "my-name": HTMLMyNameElement;
+        "uc-spinner": HTMLUcSpinnerElement;
+        "uc-stock-finder": HTMLUcStockFinderElement;
+        "uc-stock-price": HTMLUcStockPriceElement;
     }
 }
 declare namespace LocalJSX {
-    interface MyComponent {
-        /**
-          * The first name
-         */
-        "first"?: string;
-        /**
-          * The last name
-         */
-        "last"?: string;
-        /**
-          * The middle name
-         */
-        "middle"?: string;
+    interface CustomOclock {
     }
+    interface MiReloj {
+    }
+    interface MyName {
+        /**
+          * If `true`, the user cannot interact with the element.
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * The name of the element, used when submitting an HTML form.
+         */
+        "name"?: string;
+    }
+    interface UcSpinner {
+    }
+    interface UcStockFinder {
+        "onUcSymbolSelected"?: (event: UcStockFinderCustomEvent<string>) => void;
+    }
+    interface UcStockPrice {
+        "stockSymbol"?: string;
+    }
+
+    interface UcStockPriceAttributes {
+        "stockSymbol": string;
+    }
+
     interface IntrinsicElements {
-        "my-component": MyComponent;
+        "custom-oclock": CustomOclock;
+        "mi-reloj": MiReloj;
+        "my-name": MyName;
+        "uc-spinner": UcSpinner;
+        "uc-stock-finder": UcStockFinder;
+        "uc-stock-price": Omit<UcStockPrice, keyof UcStockPriceAttributes> & { [K in keyof UcStockPrice & keyof UcStockPriceAttributes]?: UcStockPrice[K] } & { [K in keyof UcStockPrice & keyof UcStockPriceAttributes as `attr:${K}`]?: UcStockPriceAttributes[K] } & { [K in keyof UcStockPrice & keyof UcStockPriceAttributes as `prop:${K}`]?: UcStockPrice[K] };
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "my-component": LocalJSX.MyComponent & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
+            "custom-oclock": LocalJSX.IntrinsicElements["custom-oclock"] & JSXBase.HTMLAttributes<HTMLCustomOclockElement>;
+            "mi-reloj": LocalJSX.IntrinsicElements["mi-reloj"] & JSXBase.HTMLAttributes<HTMLMiRelojElement>;
+            "my-name": LocalJSX.IntrinsicElements["my-name"] & JSXBase.HTMLAttributes<HTMLMyNameElement>;
+            "uc-spinner": LocalJSX.IntrinsicElements["uc-spinner"] & JSXBase.HTMLAttributes<HTMLUcSpinnerElement>;
+            "uc-stock-finder": LocalJSX.IntrinsicElements["uc-stock-finder"] & JSXBase.HTMLAttributes<HTMLUcStockFinderElement>;
+            "uc-stock-price": LocalJSX.IntrinsicElements["uc-stock-price"] & JSXBase.HTMLAttributes<HTMLUcStockPriceElement>;
         }
     }
 }
