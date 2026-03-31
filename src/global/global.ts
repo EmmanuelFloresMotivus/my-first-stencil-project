@@ -1,4 +1,3 @@
-export const AV_API_KEY= 'KMNOCJUNO8SNZXHY';
+export const AV_API_KEY = process.env.VITE_AV_API_KEY || '';
 
-
-export const FIN_API_KEY= 'd70p0s1r01ql6rg04a40d70p0s1r01ql6rg04a4g';
+export const FIN_API_KEY = process.env.VITE_FIN_API_KEY || '';
